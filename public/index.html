@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHRONICA — Tipu atau Tertipu! Media Pembelajaran Interaktif</title>
+  <meta
+    name="description"
+    content="CHRONICA adalah platform kuis kelas interaktif dengan Mode Tipu-Tipu dan Mode Eksplorasi 2D untuk pengalaman belajar seru bersama seluruh kelas."
+  >
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B2D42'/%3E%3Crect x='7' y='7' width='18' height='11' rx='3' fill='%23AC3232'/%3E%3Crect x='8' y='16' width='16' height='9' rx='3' fill='%23F3F1D8'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='12' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='12' cy='12' r='1' fill='%23000000'/%3E%3Ccircle cx='20' cy='12' r='1' fill='%23000000'/%3E%3C/svg%3E">
+  <script>try{if(localStorage.getItem('chronica_theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+<body class="min-h-screen bg-chronica-creamSoft text-chronica-textPrimary antialiased">
+  <!-- Navbar Adaptif Desktop & Mobile -->
+  <header class="sticky top-0 z-40 border-b-2 border-chronica-navy/10 bg-chronica-creamSoft/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-[1376px] items-center justify-between px-4 py-3 lg:px-8 lg:py-4" aria-label="Navigasi Utama">
+      <a href="/" class="flex items-center gap-3 focus:outline-none">
+        <div class="h-9 w-9 overflow-hidden lg:h-11 lg:w-11">
+          <img
+            src="/assets/sprites/Redspin.png"
+            alt="Maskot Pixel CHRONICA"
+            class="pixelated block h-full w-[800%] max-w-none"
+          >
+        </div>
+        <span class="font-sans text-[20px] font-black tracking-tight text-chronica-navy lg:text-[26px]">
+          CHRONICA
+        </span>
+      </a>
+
+      <!-- Tautan Seksi Desktop -->
+      <div class="hidden items-center gap-8 text-[15px] font-semibold text-chronica-textSecondary lg:flex">
+        <a href="#tentang" class="transition-colors hover:text-chronica-coralHover">Tentang Permainan</a>
+        <a href="#eksplorasi-app" class="transition-colors hover:text-chronica-coralHover">Aplikasi Android</a>
+        <a href="#cara-bermain" class="transition-colors hover:text-chronica-coralHover">Cara Bermain</a>
+        <a href="#tim" class="transition-colors hover:text-chronica-coralHover">Tim Pembuat</a>
+      </div>
+
+      <!-- Tombol Mode Gelap/Terang + Dropdown Akun Guru -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Aktifkan Mode Gelap"
+          class="theme-toggle-btn inline-flex h-10 w-10 items-center justify-center rounded-chronica-md border-2 border-chronica-navy bg-chronica-cream text-chronica-navy shadow-soft-sm transition-colors hover:bg-chronica-yellow"
+        ></button>
+
+        <div class="relative">
+          <button
+            id="account-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            class="inline-flex items-center gap-2 rounded-chronica-md border-2 border-chronica-navy bg-[#D94B5C] px-4 py-2.5 text-[14px] font-bold text-chronica-creamSoft shadow-soft-sm transition-colors hover:bg-[#C33B4C] lg:min-w-[160px] lg:justify-between lg:px-5 lg:py-2.5 lg:text-[16px]"
+          >
+            <span id="account-btn-label">Akun</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div
+            id="account-dropdown"
+            class="absolute right-0 mt-2 hidden w-56 rounded-chronica-md border-2 border-chronica-navy bg-chronica-white p-2 shadow-soft-md"
+            role="menu"
+            aria-labelledby="account-menu-btn"
+          >
+            <div id="account-guest-items" class="space-y-1">
+              <a
+                href="/login.html"
+                role="menuitem"
+                class="block rounded-chronica-sm px-4 py-2.5 text-sm font-bold text-chronica-textPrimary transition-colors hover:bg-chronica-cream"
+              >
+                Login Guru
+              </a>
+              <a
+                href="/register.html"
+                role="menuitem"
+                class="block rounded-chronica-sm px-4 py-2.5 text-sm font-bold text-chronica-coralHover transition-colors hover:bg-chronica-cream"
+              >
+                Buat Akun
+              </a>
+            </div>
+
+            <div id="account-auth-items" class="hidden space-y-1">
+              <div class="border-b border-chronica-borderSubtle px-4 py-2">
+                <p id="account-teacher-name" class="truncate text-sm font-bold text-chronica-navy"></p>
+                <p id="account-teacher-email" class="truncate text-xs text-chronica-textSecondary"></p>
+              </div>
+              <a
+                href="/dashboard.html"
+                role="menuitem"
+                class="block rounded-chronica-sm px-4 py-2.5 text-sm font-bold text-chronica-textPrimary transition-colors hover:bg-chronica-cream"
+              >
+                Dashboard Guru
+              </a>
+              <button
+                id="landing-logout-btn"
+                type="button"
+                role="menuitem"
+                class="block w-full rounded-chronica-sm px-4 py-2.5 text-left text-sm font-bold text-chronica-danger transition-colors hover:bg-[#FFF0F0]"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section Adaptif (Mobile prioritaskan Join PIN, Desktop prioritaskan Host Lobby) -->
+    <section class="mx-auto max-w-[1376px] px-4 pt-4 lg:px-8 lg:pt-6">
+      <div class="relative overflow-hidden rounded-chronica-xl border-2 border-chronica-navy bg-chronica-navy shadow-retro-md lg:rounded-[28px]">
+        <img
+          src="/assets/bg/hero-pixel.png"
+          alt="Pemandangan kota dan tebing pixel art CHRONICA"
+          class="pixelated absolute inset-0 h-full w-full object-cover object-center opacity-80"
+        >
+        <div class="hero-overlay-navy absolute inset-0"></div>
+
+        <!-- TAMPILAN MOBILE: Form Enter Game PIN -->
+        <div class="relative z-10 flex flex-col gap-5 px-5 py-8 lg:hidden">
+          <div>
+            <span class="inline-block rounded-full bg-chronica-yellow px-3 py-1 text-[12px] font-extrabold tracking-wider text-chronica-navy">
+              BELAJAR SAMBIL BERMAIN
+            </span>
+            <h1 class="mt-3 font-sans text-[36px] font-black leading-[1.08] tracking-tight text-chronica-creamSoft">
+              TIPU ATAU TERTIPU!
+            </h1>
+            <p class="mt-2 text-[14px] leading-relaxed text-chronica-cream/90">
+              Masukkan PIN dari layar guru untuk langsung bergabung bersama teman sekelas.
+            </p>
+          </div>
+
+          <form id="mobile-join-form" class="rounded-chronica-xl border-2 border-chronica-navy bg-chronica-creamSoft p-5 shadow-soft-md" novalidate>
+            <label for="mobile-pin-input" class="block font-pixel text-[18px] font-bold text-chronica-navy">
+              Masukkan PIN Permainan
+            </label>
+            <input
+              id="mobile-pin-input"
+              name="pin"
+              type="text"
+              maxlength="4"
+              autocomplete="off"
+              autocapitalize="characters"
+              placeholder="CONTOH: NQAM"
+              class="mt-2 w-full rounded-chronica-md border-2 border-chronica-navy bg-chronica-white px-4 py-3 text-center font-monoPin text-[28px] font-extrabold uppercase tracking-[0.28em] text-chronica-navy placeholder:text-sm placeholder:tracking-normal placeholder:text-chronica-textSecondary/60 focus:border-chronica-coralHover focus:outline-none"
+            >
+            <div id="mobile-join-banner" class="mt-3 hidden"></div>
+            <button
+              type="submit"
+              class="mt-3 flex w-full items-center justify-center rounded-chronica-md border-2 border-chronica-navy bg-[#D94B5C] px-5 py-3.5 text-[18px] font-extrabold text-chronica-creamSoft transition-colors hover:bg-[#C33B4C]"
+            >
+              Gabung Sekarang &rarr;
+            </button>
+            <button
+              id="mobile-scan-qr-btn"
+              type="button"
+              class="mt-2.5 flex w-full items-center justify-center rounded-chronica-md border-2 border-chronica-slate bg-chronica-white px-4 py-2.5 text-[14px] font-bold text-chronica-navy transition-colors hover:bg-chronica-cream"
+            >
+              Scan QR Code dari Kamera
+            </button>
+          </form>
+        </div>
+
+        <!-- TAMPILAN DESKTOP: Hero + Kartu Aksi Guru "Siap main?" -->
+        <div class="relative z-10 hidden min-h-[540px] grid-cols-12 items-center gap-8 px-12 py-14 lg:grid">
+          <div class="col-span-7 space-y-5">
+            <span class="inline-block rounded-full border-2 border-chronica-navy bg-chronica-yellow px-4 py-1.5 text-[12px] font-extrabold tracking-widest text-chronica-navy">
+              BELAJAR SAMBIL BERMAIN
+            </span>
+            <h1 class="font-sans text-[72px] font-black leading-[1.02] tracking-tight text-chronica-creamSoft">
+              TIPU ATAU TERTIPU!
+            </h1>
+            <p class="max-w-xl text-[18px] leading-relaxed text-[#FBEAD6]">
+              Bikin suasana kelas makin hidup lewat dua mode permainan seru: adu strategi jawaban pengecoh atau berburu peti soal bersama teman sekelas!
+            </p>
+            <div class="flex items-center gap-4 pt-2">
+              <div class="h-14 w-14 shrink-0 overflow-hidden rounded-chronica-sm border-2 border-[#FFF9EF]/40 bg-[#FFF9EF]/10 p-1">
+                <img
+                  src="/assets/sprites/Redspin.png"
+                  alt="Karakter Pixel Art Pemain"
+                  class="pixelated block h-full w-[800%] max-w-none"
+                >
+              </div>
+              <p class="text-sm font-medium text-[#FBEAD6]/95">
+                Dirancang untuk keseruan belajar interaktif bersama satu kelas secara serentak, lengkap dengan refleksi belajar cerdas.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-span-5">
+            <div class="rounded-chronica-2xl border-[3px] border-chronica-navy bg-chronica-cream p-8 shadow-retro-lg">
+              <div class="flex items-center gap-3">
+                <img
+                  src="/assets/images/icon-ready-play.svg"
+                  alt="Ikon Siap Main"
+                  class="h-11 w-11 shrink-0"
+                >
+                <div>
+                  <h2 class="font-sans text-[30px] font-bold leading-tight text-chronica-navy">
+                    Siap mulai kelas?
+                  </h2>
+                  <p class="text-[14px] text-chronica-textSecondary">
+                    Kelola soal dan buka lobby kelas dalam hitungan detik.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 space-y-3.5">
+                <a
+                  id="desktop-host-btn"
+                  href="/login.html"
+                  class="btn-lobby w-full border-2 border-chronica-navy shadow-soft-sm"
+                >
+                  Buat / Host Lobby
+                </a>
+                <a
+                  id="desktop-custom-btn"
+                  href="/login.html?next=upload"
+                  class="btn-kustom w-full border-2 border-chronica-borderSubtle shadow-soft-sm"
+                >
+                  Kelola Soal &amp; Asisten AI
+                </a>
+              </div>
+
+              <p class="mt-4 text-center text-[13px] text-chronica-textSecondary">
+                Siswa dapat bergabung lewat browser HP atau aplikasi Android CHRONICA.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Promosi Aplikasi Android CHRONICA & Video Gameplay -->
+    <section id="eksplorasi-app" class="mx-auto max-w-[1376px] px-4 pt-10 lg:px-8 lg:pt-14">
+      <div class="grid items-center gap-8 rounded-chronica-2xl border-[3px] border-chronica-navy bg-chronica-navy p-6 text-chronica-creamSoft shadow-retro-md lg:grid-cols-12 lg:p-10">
+        <div class="space-y-4 lg:col-span-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-chronica-yellow px-3.5 py-1 font-pixel text-xs font-bold uppercase tracking-wider text-chronica-navy">
+              APLIKASI ANDROID CHRONICA
+            </span>
+          </div>
+
+          <h2 class="font-sans text-[28px] font-black leading-tight text-[#FFF9EF] lg:text-[38px]">
+            Jelajahi Peta 2D &amp; Berburu Peti Soal Bersama Teman Sekelas!
+          </h2>
+
+          <p class="text-[14px] leading-relaxed text-[#FBEAD6]/90 lg:text-[16px]">
+            Selain bermain Mode Tipu-Tipu di web, siswa dapat memasang aplikasi Android CHRONICA untuk merasakan <strong>Mode Eksplorasi 2D</strong>. Kelilingi peta untuk menemukan peti soal pilihan ganda, kustomisasi warna karakter favoritmu, kumpulkan lencana, berlatih mandiri dari catatan belajar sendiri, dan lihat ringkasan materi setelah sesi selesai.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              id="download-apk-btn"
+              href="https://github.com/naufaladlie05-hub/Chronica/releases/latest/download/chronica-app.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 rounded-chronica-md border-2 border-[#FFF9EF] bg-[#D94B5C] px-6 py-3.5 text-[15px] font-extrabold text-[#FFF9EF] shadow-soft-sm transition-colors hover:bg-[#C33B4C] lg:text-[17px]"
+            >
+              <span>Unduh Aplikasi Android (.apk)</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+            <a
+              href="/play.html"
+              class="inline-flex items-center justify-center rounded-chronica-md border-2 border-chronica-slate bg-transparent px-5 py-3.5 text-[14px] font-bold text-[#FBEAD6] transition-colors hover:bg-chronica-slate/25"
+            >
+              Main Tipu-Tipu di Browser
+            </a>
+          </div>
+
+          <p class="text-xs text-[#FBEAD6]/70">
+            Tersedia untuk ponsel Android 8.0 ke atas.
+          </p>
+        </div>
+
+        <!-- Slot Video Gameplay YouTube Embed 16:9 -->
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-chronica-xl border-2 border-chronica-coral bg-[#1E1B33] p-2.5 shadow-soft-lg">
+            <div
+              id="gameplay-video-slot"
+              class="relative aspect-video w-full overflow-hidden rounded-chronica-lg border border-white/10 bg-[#141122]"
+            >
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/TH_EmLCr-AY?rel=0"
+                title="Video Pratinjau Gameplay CHRONICA"
+                class="h-full w-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seksi Tentang Permainan -->
+    <section id="tentang" class="mx-auto max-w-[1376px] px-4 py-14 lg:px-8 lg:py-20">
+      <div class="text-center">
+        <p class="text-[14px] font-extrabold uppercase tracking-widest text-chronica-coralHover">
+          Tentang Permainan
+        </p>
+        <h2 class="mt-2 font-sans text-[32px] font-bold text-chronica-navy lg:text-[48px]">
+          Bagaimana Chronica Bekerja?
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-[15px] text-chronica-textSecondary lg:text-[16px]">
+          Setiap permainan dirancang agar seluruh kelas aktif berpikir, berdiskusi, dan memahami materi secara menyenangkan.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 shadow-soft-md">
+          <img
+            src="/assets/images/icon-write-decoy.svg"
+            alt="Ikon Tulis Jawaban Palsu"
+            class="h-14 w-14"
+          >
+          <h3 class="mt-5 font-sans text-[22px] font-bold text-chronica-navy lg:text-[24px]">
+            1. Tulis Jawaban Pengecoh
+          </h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-chronica-textSecondary">
+            Di Mode Tipu-Tipu, setiap siswa merangkai jawaban paling meyakinkan untuk mengecoh teman sekelasnya.
+          </p>
+        </article>
+
+        <article class="rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 shadow-soft-md">
+          <img
+            src="/assets/images/icon-choose-answer.svg"
+            alt="Ikon Pilih Jawaban"
+            class="h-14 w-14"
+          >
+          <h3 class="mt-5 font-sans text-[22px] font-bold text-chronica-navy lg:text-[24px]">
+            2. Tebak atau Berburu Peti
+          </h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-chronica-textSecondary">
+            Temukan jawaban benar di antara tipuan teman, atau jelajahi peta 2D untuk membuka peti soal pilihan ganda secepat mungkin!
+          </p>
+        </article>
+
+        <article class="rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 shadow-soft-md">
+          <img
+            src="/assets/images/icon-collect-points.svg"
+            alt="Ikon Kumpulkan Poin"
+            class="h-14 w-14"
+          >
+          <h3 class="mt-5 font-sans text-[22px] font-bold text-chronica-navy lg:text-[24px]">
+            3. Raih Poin, Lencana, &amp; Rangkuman
+          </h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-chronica-textSecondary">
+            Kumpulkan poin kemenangan, buka berbagai lencana prestasi, dan pelajari kembali topik yang masih keliru lewat catatan pintar.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seksi Cara Bermain dengan Screenshot Asli Gameplay -->
+    <section id="cara-bermain" class="border-y-2 border-chronica-navy/10 bg-chronica-cream/60 py-14 lg:py-20">
+      <div class="mx-auto grid max-w-[1376px] items-center gap-10 px-4 lg:grid-cols-12 lg:px-8">
+        <div class="space-y-6 lg:col-span-6">
+          <div>
+            <p class="text-[14px] font-extrabold uppercase tracking-widest text-chronica-coralHover">
+              Cara Bermain
+            </p>
+            <h2 class="mt-2 font-sans text-[32px] font-bold text-chronica-navy lg:text-[48px]">
+              Siap dalam 3 Langkah
+            </h2>
+          </div>
+
+          <ol class="space-y-4">
+            <li class="flex gap-4 rounded-chronica-lg border-2 border-chronica-navy bg-chronica-white p-5 shadow-soft-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D94B5C] font-pixel text-[20px] font-bold text-chronica-creamSoft">
+                1
+              </span>
+              <div>
+                <h3 class="text-[18px] font-bold text-chronica-navy">Guru Menyiapkan Paket Soal</h3>
+                <p class="mt-1 text-[14px] text-chronica-textSecondary">
+                  Pilih paket soal siap pakai, unggah dari file Excel, atau susun soal otomatis berdasarkan topik materi pelajaran.
+                </p>
+              </div>
+            </li>
+
+            <li class="flex gap-4 rounded-chronica-lg border-2 border-chronica-navy bg-chronica-white p-5 shadow-soft-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-chronica-slate font-pixel text-[20px] font-bold text-chronica-creamSoft">
+                2
+              </span>
+              <div>
+                <h3 class="text-[18px] font-bold text-chronica-navy">Siswa Masuk Pakai PIN atau QR Code</h3>
+                <p class="mt-1 text-[14px] text-chronica-textSecondary">
+                  Buka browser atau aplikasi Android CHRONICA, masukkan 4 huruf kode PIN ruang kelas, lalu pilih warna karaktermu.
+                </p>
+              </div>
+            </li>
+
+            <li class="flex gap-4 rounded-chronica-lg border-2 border-chronica-navy bg-chronica-white p-5 shadow-soft-sm">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-chronica-yellow font-pixel text-[20px] font-bold text-chronica-navy">
+                3
+              </span>
+              <div>
+                <h3 class="text-[18px] font-bold text-chronica-navy">Main Bersama &amp; Tinjau Hasil Belajar</h3>
+                <p class="mt-1 text-[14px] text-chronica-textSecondary">
+                  Siswa menerima ringkasan evaluasi personal pasca-main, sementara guru dapat meninjau analisis kelas dan mengunduh rekap Excel.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 2 Bingkai Screenshot Asli Gameplay -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:col-span-6">
+          <figure class="flex flex-col overflow-hidden rounded-chronica-xl border-[3px] border-chronica-navy bg-chronica-white p-3 shadow-retro-md">
+            <div class="relative aspect-video w-full overflow-hidden rounded-chronica-md border-2 border-chronica-navy/30 bg-chronica-surfaceMuted">
+              <img
+                src="/assets/preview/preview-deception.png"
+                alt="Tangkapan layar gameplay Mode Tipu-Tipu CHRONICA"
+                data-fallback-img="true"
+                class="h-full w-full object-contain"
+                loading="lazy"
+              >
+              <div
+                data-fallback-box="true"
+                class="hidden h-full w-full flex-col items-center justify-center gap-2 p-4 text-center"
+              >
+                <span class="rounded-full bg-chronica-yellow px-3 py-1 font-pixel text-xs font-bold text-chronica-navy">
+                  MODE TIPU-TIPU
+                </span>
+                <p class="text-xs font-semibold text-chronica-textSecondary">
+                  Screenshot gameplay Mode Tipu-Tipu akan ditampilkan di sini.
+                </p>
+              </div>
+            </div>
+            <figcaption class="pt-3 text-center font-pixel text-sm font-bold text-chronica-navy">
+              Mode Tipu-Tipu
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col overflow-hidden rounded-chronica-xl border-[3px] border-chronica-navy bg-chronica-white p-3 shadow-retro-md">
+            <div class="relative aspect-video w-full overflow-hidden rounded-chronica-md border-2 border-chronica-navy/30 bg-chronica-surfaceMuted">
+              <img
+                src="/assets/preview/preview-explore.png"
+                alt="Tangkapan layar gameplay Mode Eksplorasi 2D CHRONICA"
+                data-fallback-img="true"
+                class="h-full w-full object-contain"
+                loading="lazy"
+              >
+              <div
+                data-fallback-box="true"
+                class="hidden h-full w-full flex-col items-center justify-center gap-2 p-4 text-center"
+              >
+                <span class="rounded-full bg-[#D94B5C] px-3 py-1 font-pixel text-xs font-bold text-[#FFF9EF]">
+                  MODE EKSPLORASI 2D
+                </span>
+                <p class="text-xs font-semibold text-chronica-textSecondary">
+                  Screenshot gameplay Mode Eksplorasi 2D akan ditampilkan di sini.
+                </p>
+              </div>
+            </div>
+            <figcaption class="pt-3 text-center font-pixel text-sm font-bold text-chronica-navy">
+              Mode Eksplorasi 2D
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seksi Tim Pembuat -->
+    <section id="tim" class="mx-auto max-w-[1376px] px-4 py-14 lg:px-8 lg:py-20">
+      <div class="text-center">
+        <p class="text-[14px] font-extrabold uppercase tracking-widest text-chronica-coralHover">
+          Tim Pembuat
+        </p>
+        <h2 class="mt-2 font-sans text-[32px] font-bold text-chronica-navy lg:text-[48px]">
+          Dikembangkan oleh
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="flex flex-col items-center rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 text-center shadow-soft-sm">
+          <div class="h-28 w-28 overflow-hidden rounded-full border-[3px] border-chronica-navy bg-chronica-cream">
+            <img
+              src="/assets/team/naufal.jpg"
+              alt="Foto Naufal Adlie Fachrizal"
+              data-fallback-img="true"
+              class="h-full w-full object-cover"
+            >
+            <div
+              data-fallback-box="true"
+              class="hidden h-full w-full items-center justify-center bg-[#D94B5C] font-pixel text-2xl font-bold text-[#FFF9EF]"
+            >
+              NA
+            </div>
+          </div>
+          <h3 class="mt-5 text-[20px] font-bold text-chronica-navy">Naufal Adlie Fachrizal</h3>
+          <p class="mt-1 text-[14px] font-semibold text-chronica-textSecondary">Lead Developer &amp; Game Designer</p>
+        </article>
+
+        <article class="flex flex-col items-center rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 text-center shadow-soft-sm">
+          <div class="h-28 w-28 overflow-hidden rounded-full border-[3px] border-chronica-navy bg-chronica-cream">
+            <img
+              src="/assets/team/hamzah.jpg"
+              alt="Foto Hamzah Daffa Muttaqin"
+              data-fallback-img="true"
+              class="h-full w-full object-cover"
+            >
+            <div
+              data-fallback-box="true"
+              class="hidden h-full w-full items-center justify-center bg-chronica-slate font-pixel text-2xl font-bold text-[#FFF9EF]"
+            >
+              HD
+            </div>
+          </div>
+          <h3 class="mt-5 text-[20px] font-bold text-chronica-navy">Hamzah Daffa Muttaqin</h3>
+          <p class="mt-1 text-[14px] font-semibold text-chronica-textSecondary">Research</p>
+        </article>
+
+        <article class="flex flex-col items-center rounded-chronica-xl border-2 border-chronica-navy bg-chronica-white p-7 text-center shadow-soft-sm">
+          <div class="h-28 w-28 overflow-hidden rounded-full border-[3px] border-chronica-navy bg-chronica-cream">
+            <img
+              src="/assets/team/anandita.jpg"
+              alt="Foto Anandita Hamdan"
+              data-fallback-img="true"
+              class="h-full w-full object-cover"
+            >
+            <div
+              data-fallback-box="true"
+              class="hidden h-full w-full items-center justify-center bg-chronica-yellow font-pixel text-2xl font-bold text-chronica-navy"
+            >
+              AH
+            </div>
+          </div>
+          <h3 class="mt-5 text-[20px] font-bold text-chronica-navy">Anandita Hamdan</h3>
+          <p class="mt-1 text-[14px] font-semibold text-chronica-textSecondary">Character Artist &amp; UI Designer</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-chronica-navy bg-chronica-navy py-8 text-[#FBEAD6]">
+    <div class="mx-auto flex max-w-[1376px] flex-col items-center justify-between gap-4 px-4 sm:flex-row lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 overflow-hidden">
+          <img
+            src="/assets/sprites/Redspin.png"
+            alt="Logo CHRONICA"
+            class="pixelated block h-full w-[800%] max-w-none"
+          >
+        </div>
+        <span class="font-sans text-[22px] font-black tracking-tight text-[#FFF9EF]">
+          CHRONICA
+        </span>
+      </div>
+      <div class="text-center text-[13px] text-[#FBEAD6]/80">
+        <span>&copy; 2026 CHRONICA &mdash; Media Pembelajaran Interaktif.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

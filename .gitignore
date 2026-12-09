@@ -1,0 +1,43 @@
+# Dependensi & build
+node_modules/
+public/css/output.css
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Flutter Build, Cache & Non-Android Runners
+mobile_app/build/
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins*
+mobile_app/android/.gradle/
+mobile_app/android/build/
+mobile_app/ios/
+mobile_app/macos/
+mobile_app/windows/
+mobile_app/linux/
+mobile_app/web/
+
+# Android Release Signing & Artifacts
+*.apk
+*.jks
+*.keystore
+key.properties
+mobile_app/android/key.properties
+release/
+mobile_app/release/
+
+# Local workspace & build artifacts
+unity_exploration/
+design/*
+!design/Chronica_fix.fig
+docs/
+expo_prep/
+render.yaml
